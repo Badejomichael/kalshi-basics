@@ -12,12 +12,12 @@ type TradeProps = {
 };
 
 export default function Trade({ onNext, onBack }: TradeProps) {
-  const price = 62; // cents
+  const yesPrice = 62; // cents
   const [amount, setAmount] = useState(20);
 
   const shares = useMemo(() => {
-    return Math.floor((amount * 100) / price);
-  }, [amount]);
+    return Math.floor((amount * 100) / yesPrice);
+  }, [amount, yesPrice]);
 
   const maxPayout = useMemo(() => {
     return shares;
@@ -38,6 +38,14 @@ export default function Trade({ onNext, onBack }: TradeProps) {
           <p className="text-base font-medium">
             Do you think Bitcoin will hit $200k by 2026?
           </p>
+        </div>
+
+        {/* Contract Type Badge */}
+        <div className="inline-flex items-center gap-2 text-xs text-gray-400 mb-6">
+          <span className="px-2 py-0.5 rounded bg-[#00E5A0]/10 text-[#00E5A0]">
+            YES contract
+          </span>
+          Simulated trade
         </div>
 
         {/* Trade Input */}
@@ -68,7 +76,7 @@ export default function Trade({ onNext, onBack }: TradeProps) {
         <div className="space-y-4 mb-10">
           <div className="flex justify-between text-sm">
             <span className="text-gray-400">Price (YES)</span>
-            <span>{price}¢</span>
+            <span>{yesPrice}¢</span>
           </div>
 
           <div className="flex justify-between text-sm">
@@ -77,7 +85,7 @@ export default function Trade({ onNext, onBack }: TradeProps) {
               key={shares}
               initial={{ opacity: 0, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.2 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
             >
               {shares}
             </motion.span>
